@@ -1512,3 +1512,17 @@
 ## [2026-12-02 13:38] Global Build Server & Toolchain Rollout (All 56 GitHub Projects)
 - Documented `Build Server & Toolchain` / `Build Server & Packaging` across **56 project READMEs** in `Android`, `Windows_scripts`, `Secret_Privat/Android`, `Secret_Privat/Windows`, and `GIN-AutoDiag`.
 - Explicitly enforced `DE-222` (`152.53.182.222`) for Go/MinGW/NSIS/Node/Android SDK builds and script packaging, and built-in Windows `csc.exe` (or existing `.NET SDK`) only for C# projects, banning unnecessary local compiler/SDK installations on Vladimir's PC.
+
+
+## [2026-12-07 00:06] Honor 9 Lite (LLD-L31) ADB Debloat & Optimization
+- **Device:** Honor 9 Lite (`LLD-L31`, serial `FPMNW18901002324`), Android 9, EMUI `9.1.0.158(C432E6R1P4)`, 2775 MB RAM, 23 GB `/data` (8.6 GB used, 15 GB free).
+- **Debloat (`pm uninstall -k --user 0`, 28 packages removed):**
+  - Facebook stubs: `com.facebook.services`, `com.facebook.system`, `com.facebook.appmanager`.
+  - Huawei telemetry/bloat: `com.huawei.hiview`, `com.huawei.hiviewtunnel`, `com.huawei.android.chr`, `com.huawei.recsys`, `com.huawei.intelligent`, `com.huawei.tips`, `com.huawei.appmarket`, `com.huawei.himovie.overseas`, `com.huawei.hifolder`, `com.huawei.hicloud`, `com.huawei.phoneservice`, `com.huawei.hitouch`, `com.huawei.hiaction`, `com.huawei.hwstartupguide`, `com.huawei.android.pushagent`, `com.huawei.android.karaoke`, `com.huawei.search`, `com.huawei.hwdetectrepair`, `com.huawei.android.mirrorshare`, `com.huawei.android.instantonline`, `com.huawei.android.hwouc`.
+  - Google/carrier bloat: `com.google.android.feedback`, `com.google.android.printservice.recommendation`, `com.android.partnerbrowsercustomizations.tmobile`, `com.android.providers.partnerbookmarks`.
+  - Protected/already absent: `com.huawei.parentcontrol` (protected by EMUI), `com.huawei.hwupgradeguide` (not installed for user 0).
+- **Preserved:** GMS, Play Store (`com.android.vending`), Revolut (`com.revolut.revolut`), Nova Launcher (`com.teslacoilsw.launcher`), EMUI stock launcher (`com.huawei.android.launcher` required for Recents), Hiddify (`ang.hiddify.com`), FamilyGuard (`com.gincz.familyguard.child`), Telegram (`org.telegram.messenger`).
+- **System & Battery Tuning:**
+  - Set `window_animation_scale`, `transition_animation_scale`, `animator_duration_scale` to `0.5`.
+  - Added `com.gincz.familyguard.child` and `org.telegram.messenger` to `deviceidle` whitelist and allowed `RUN_IN_BACKGROUND` / `RUN_ANY_IN_BACKGROUND` for `com.gincz.familyguard.child`.
+  - Executed `pm trim-caches 9999999999`.
