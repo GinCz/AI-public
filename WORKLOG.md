@@ -1526,3 +1526,12 @@
   - Set `window_animation_scale`, `transition_animation_scale`, `animator_duration_scale` to `0.5`.
   - Added `com.gincz.familyguard.child` and `org.telegram.messenger` to `deviceidle` whitelist and allowed `RUN_IN_BACKGROUND` / `RUN_ANY_IN_BACKGROUND` for `com.gincz.familyguard.child`.
   - Executed `pm trim-caches 9999999999`.
+
+## [2026-12-07 00:08] Honor 9 Lite (LLD-L31) — Hiddify Removal, Nova Launcher Lock & Battery Diagnostics
+- **Hiddify VPN (`ang.hiddify.com`):** Uninstalled cleanly (`Success`).
+- **Google Family Link:** Verified absent from device (`pm list packages` showed no `familylink`, `kids`, or `supervision` packages; only `com.gincz.familyguard.child` and EMUI-protected `com.huawei.parentcontrol` remain).
+- **Launcher:** Locked `com.teslacoilsw.launcher/.NovaLauncher` as default HOME via `cmd package set-home-activity` (`isDefault=true`). Kept `com.huawei.android.launcher` installed because EMUI 9.1 hosts the Recents screen inside it, but restricted its background execution (`RUN_IN_BACKGROUND ignore`, `RUN_ANY_IN_BACKGROUND ignore`), along with `com.huawei.hwid`.
+- **Battery Diagnostics & Tuning:**
+  - `dumpsys batterystats` showed nominal `Capacity: 3000 mAh`, `Computed drain: 374 mAh` vs `actual drain: 750-780 mAh` (`Unaccounted: 376 mAh`), indicating physical Li-Po battery wear (~50% real capacity loss).
+  - Top consumers: Screen (`222 mAh`), Cell standby (`73.9 mAh`, dual-SIM), GMS (`18.9 mAh`), FamilyGuard (`16.6 mAh`, GPS `13.6 mAh`), Telegram (`7.65 mAh`).
+  - Verified `wifi_scan_always_enabled=0`, `ble_scan_always_enabled=0`, `mobile_data_always_on=0`, `screen_off_timeout=30000`, and enabled `app_standby_enabled=1` + `adaptive_battery_management_enabled=1`.
