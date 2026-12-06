@@ -1541,3 +1541,13 @@
 
 ## [2026-12-07 00:11] Honor 9 Lite (LLD-L31) — Disabled Raise-to-Wake
 - Disabled `wake_gesture_enabled` (`1` -> `0`) in both `system` and `secure` settings via ADB on `FPMNW18901002324` (`double_tap_to_wake=1` preserved).
+
+## [2026-12-07 00:14] Honor 9 Lite (LLD-L31) — Installed GIN-VPN v031 & GIN-IP v019 + Subscriptions
+- **Installed APKs (`D:\MEGA\WIN-FLASH\ANDROID\GIN_APK`):**
+  - `GIN-IP_v019.apk` (`Success`)
+  - `GIN-VPN_v031.apk` (`Success`)
+- **Subscriptions Imported into `com.gincz.jinnvpn`:**
+  - `GIN_VPN_EU` (`sub_EU.txt#GIN_VPN_EU`)
+  - `GIN_VPN_US` (`sub_US.txt#GIN_VPN_US`)
+  - `GIN_VPN_ASIA` (`sub_ASIA.txt#GIN_VPN_ASIA`)
+- **Verified UI State:** `🌍 Серверы (5/50) · 📁 3 папок` active in `GIN-VPN`.
