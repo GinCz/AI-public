@@ -1535,3 +1535,6 @@
   - `dumpsys batterystats` showed nominal `Capacity: 3000 mAh`, `Computed drain: 374 mAh` vs `actual drain: 750-780 mAh` (`Unaccounted: 376 mAh`), indicating physical Li-Po battery wear (~50% real capacity loss).
   - Top consumers: Screen (`222 mAh`), Cell standby (`73.9 mAh`, dual-SIM), GMS (`18.9 mAh`), FamilyGuard (`16.6 mAh`, GPS `13.6 mAh`), Telegram (`7.65 mAh`).
   - Verified `wifi_scan_always_enabled=0`, `ble_scan_always_enabled=0`, `mobile_data_always_on=0`, `screen_off_timeout=30000`, and enabled `app_standby_enabled=1` + `adaptive_battery_management_enabled=1`.
+
+## [2026-12-07 00:09] Ironclad Rule Added: Disable Google Phone Number Verification on All Android Devices
+- Added mandatory rule to `D:\AI\GEMINI\GEMINI.md`, `D:\AI\GEMINI\AGENTS.md`, and `D:\AI\GitHub\RULES\AGENTS.md`: disable Google's automatic phone number polling/verification (`com.google.android.gms.constellation`) on all Android devices.
