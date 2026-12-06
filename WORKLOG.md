@@ -1551,3 +1551,15 @@
   - `GIN_VPN_US` (`sub_US.txt#GIN_VPN_US`)
   - `GIN_VPN_ASIA` (`sub_ASIA.txt#GIN_VPN_ASIA`)
 - **Verified UI State:** `🌍 Серверы (5/50) · 📁 3 папок` active in `GIN-VPN`.
+
+## [2026-12-07 00:17] Honor 9 Lite (LLD-L31) — Installed & Configured GIN-Telegram-Bot v021
+- **Installed:** `GIN-Telegram-Bot_v021.apk` (`com.gincz.telegrambot`) -> `Success`.
+- **Permissions & Power:**
+  - Granted all 8 runtime permissions + enabled `NotificationListener` (`com.gincz.telegrambot/com.gincz.telegrambot.service.NotificationListener`).
+  - Added to `deviceidle` whitelist and allowed `RUN_IN_BACKGROUND` / `RUN_ANY_IN_BACKGROUND`.
+- **Configured Settings:**
+  - Device Name: `Honor 9 Lite`
+  - Target Chat ID: `261784949`
+  - Bot Token: `@My_WWW_bot` (`1226649515••••••••••••2Idnpk`)
+  - SIM 1: `МТС` (active `MTS RUS`, SIM 2 `ABSENT`).
+  - Saved settings and triggered `btn_test_tg`.
