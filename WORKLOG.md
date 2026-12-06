@@ -1538,3 +1538,6 @@
 
 ## [2026-12-07 00:09] Ironclad Rule Added: Disable Google Phone Number Verification on All Android Devices
 - Added mandatory rule to `D:\AI\GEMINI\GEMINI.md`, `D:\AI\GEMINI\AGENTS.md`, and `D:\AI\GitHub\RULES\AGENTS.md`: disable Google's automatic phone number polling/verification (`com.google.android.gms.constellation`) on all Android devices.
+
+## [2026-12-07 00:11] Honor 9 Lite (LLD-L31) — Disabled Raise-to-Wake
+- Disabled `wake_gesture_enabled` (`1` -> `0`) in both `system` and `secure` settings via ADB on `FPMNW18901002324` (`double_tap_to_wake=1` preserved).
