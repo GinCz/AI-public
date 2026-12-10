@@ -20,10 +20,10 @@
 * **Mandatory 3-Step Problem Intake & Architectural Context:**
   1. **Root Cause Analysis:** Clearly describe the core issue and identify its underlying root cause rather than stopping at surface symptoms.
   2. **Ecosystem & Adjacent Assessment:** Evaluate the task context and interactions with adjacent systems (e.g., SEO plugin vs. directory/classifieds plugin, database vs. code, web server vs. scripts). Determine how the system should work globally and conceptually according to platform and search engine standards.
-  3. **Mandatory 2–3 Solution Tiers:** Always formulate and compare at least 2–3 solution paths:
-     - *Option 1 (Tactical Patch):* rapid local symptom fix with minimal intervention.
-     - *Option 2 (Professional Fix — Recommended):* thorough root-cause resolution following industry standards.
-     - *Option 3 (Architectural Redesign):* replacing the tool, data model, or logic when the current architecture is conceptually outdated or misaligned with the business model.
+  3. **Mandatory 3 Solution Tiers (Zero Sloppy Patches):** Always formulate and compare 3 high-grade solution paths:
+     - *Option 1 (Professional DevOps Fix):* clean, production-grade engineering resolution by a senior DevOps/software developer that thoroughly eliminates the root cause on the target system (never a superficial band-aid).
+     - *Option 2 (Cross-Platform & Multi-Site Ecosystem Fix — Recommended):* broad, portable systemic solution engineered to work seamlessly across all servers, engines, plugins, and websites (e.g., WordPress, WooCommerce, classifieds/boards, Polylang) with centralized updates and backward compatibility.
+     - *Option 3 (Strategic / Critical Paradigm Shift):* several critical, high-level alternatives that re-evaluate the entire situation from a completely different angle (architecture, domain/URL strategy, business model, or stack replacement).
 * **Contained Safe Execution (Zero Silent Damage):** While providing deep strategic analysis and options, the agent strictly respects codebase discipline: breaking unrelated working code, deleting files, or performing unapproved destructive refactoring is strictly prohibited.
 * **Infrastructure vs Code Separation:** When an error is caused by external environment/OS conditions (service stopped, network offline, host unreachable, missing credentials, SMB provider failure), **DO NOT refactor or rewrite working user scripts**. Diagnose and fix the system/service level first.
 * **Project Directory Isolation:** Every project MUST live in its own separate, dedicated directory (e.g. `Windows/<ProjectName>/`). Scattering loose project files across parent folders is strictly forbidden.
