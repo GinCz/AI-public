@@ -1566,3 +1566,33 @@
 
 ## [2026-12-07 00:28] Registered Device #10: Honor 9 Lite (LLD-L31) in Secret_Privat
 - Created `Secret_Privat/Android/GIN-Remote/DEVICES/Honor_9_Lite_LLD-L31.md` and added entry `#10` to `Secret_Privat/Android/GIN-Remote/DEVICES/README.md`.
+
+## 2026-12-10 — `balance-b2b.eu` (222-DE-NetCup): SEO-аудит, Polylang, `wp-seo-micro` v2026-12__1.42 и `AGENTS.md`
+
+### 1. Бэкапы и безопасность
+- Полный дамп БД до изменений: `/root/.AI/AntiGravity/temp/balance-b2b_20261210.sql` (2.6 MB).
+- Бэкап конфига: `/root/.AI/AntiGravity/temp/balance-b2b_wp-config.php.bak`.
+- `wp-config.php`: удалены 4 дублирующие строки `define( 'DISALLOW_FILE_EDIT', true );` (строки 18, 20, 32, 118), оставлено единственное определение в строке 2. Проверено `php -l` — `PHP Warning` в `balance-b2b.eu-frontend.error.log` устранены.
+
+### 2. Шапка сайта и Polylang (`balance-b2b.eu`)
+- Обновлена строка `top_right_text` в `PLL_MO` для `cs`, `en`, `ru` с сохранением `<strong>` на каждом ключевом слове; теги `<h2>`/`<h3>` заменены на `<p style="text-align: right; margin: 0 0 4px 0; font-size: 16px; line-height: 1.35;">`, чтобы все 3 языка помещались в 2 строки и не нарушали иерархию заголовков; убрана лишняя двойная точка в CS.
+- В `topbar_right` для `cs`, `en`, `ru` заменен дублированный `<h1>BalanceB2B</h1>` на `<p>` (устранено 2 пустых `<h1>` на каждой странице).
+- Допереведены строки Polylang: `contact_location_label` (`Mapa` / `Map` / `Карта`), `contact_location`, `maintenance_mode_text`.
+- Отключен авто-редирект по `Accept-Language` (`polylang['browser'] = 0`) для предсказуемой индексации поисковиками.
+
+### 3. Плагин `wp-seo-micro` (`2026-12__1.41` -> `2026-12__1.42`)
+- Исправлен `canonical` и `og:url` на не-статических главных страницах Polylang через `pll_home_url()` (устранена критическая ошибка, из-за которой `/ru/` и `/en/` каноникализировались на чешский `/`).
+- Обновлен движок XML-карты (`/sitemap.xml` и `/sitemaps.xml`): выводятся все языковые главные (`pll_languages_list()` + `pll_home_url()`), в `get_posts()` и `get_terms()` передается `'lang' => ''` для совместимости со стандартным WP, WooCommerce (`product`, `product_cat`) и досками объявлений (`vb_listing`, `vb_category`, `vb_location`), добавлена дедупликация URL.
+- Развернуто на `/var/www/sveta_tuk/data/www/balance-b2b.eu/wp-content/plugins/wp-seo-micro/` (`chown -R sveta_tuk:sveta_tuk`), кэш `_wsm_sitemap` сброшен.
+
+### 4. SEO-метаданные, страницы отзывов и меню
+- Прописаны оптимизированные `_wsm_title` и `_wsm_desc` на главных страницах: `ID 2` (RU), `ID 793` (CS), `ID 795` (EN).
+- Созданы и связаны в Polylang страницы отзывов с открытыми комментариями (`comment_status = open`) и SEO-метаданными:
+  - CS: `Reference` (`ID=1234`, `/reference/`)
+  - EN: `Reviews` (`ID=1235`, `/en/reviews/`)
+  - RU: `Отзывы` (`ID=1236`, `/ru/otzyvy/`)
+- Синхронизированы меню: `Main_Menu_CZ` (ID=5, 7 пунктов с `Novinky`), `Main_Menu_EN` (ID=20, 6 пунктов без `News`), `Main_Menu_RU` (ID=33, 6 пунктов без `Новости`).
+- Проверка живого сайта: `/`, `/ru/`, `/en/`, `/reference/`, `/en/reviews/`, `/ru/otzyvy/` -> HTTP 200; `/sitemaps.xml` -> 217 URL (включая 9 `/ru/` и 9 `/en/`).
+
+### 5. Правила (`AGENTS.md`)
+- Обновлено Правило 2: 3 уровня решений переформатированы в (1) Профессиональное DevOps-решение, (2) Кросс-платформенное экосистемное решение для всех серверов/движков/плагинов, (3) Стратегический пересмотр с альтернативных ракурсов.
