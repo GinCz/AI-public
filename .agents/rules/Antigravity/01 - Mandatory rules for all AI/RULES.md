@@ -155,8 +155,8 @@
 * **Master Node:** `DE-222` (`152.53.182.222`, NetCup Germany, Ubuntu 24.04, SSH key `~/.ssh/id_ed25519`).
 * **Passwordless Access from DE-222:**
   - **RU-109:** `212.109.223.109` (FastVDS RU, FastPanel, Samba, XRAY VPN);
-  - **AWS_67_Win10:** `52.57.7.67` (Windows 10 Micro, RDP 3389, Free Tier until 22.03.2027);
-  - **AWS_AXIANS:** `3.67.43.82` (Debian 12, Free Tier until 16.09.2027);
+  - **AWS-32:** `18.159.50.32` — Windows 10 Enterprise LTSC, RDP `3389`.
+  - **AWS_AXIANS:** `[retired AWS IP]` (Debian 12, Free Tier until 16.09.2027);
   - **ORACLE_157:** `130.61.101.157` (Debian 12 ARM64, 3 OCPU/20GB/150GB, Cinnamon GUI);
   - **ORACLE_230:** `130.61.139.230` (Debian 12 ARM64, 1 OCPU/4GB/50GB, 3X-UI VPN);
   - **Windows Servers:** POHODA (`87.199.206.79`), WIN_POGODA_79 (`89.124.79.62`).

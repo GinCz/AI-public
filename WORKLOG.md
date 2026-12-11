@@ -485,7 +485,7 @@
 - **�����������:** `GitHub: Secret_Privat ?` (private repository) | [Linux_Server_Public ?](https://github.com/GinCz/Linux_Server_Public)
 - **�����:** `monitoring/stat_all.sh`, `/etc/stat_all/servers.conf` (������ DE-222)
 - **����������� ������:**
-  1. **���������� Windows-��������:** ��������� `Amazon_Win_67` (`52.57.7.67`) � `AWS_Amazon_82` (`3.67.43.82`) � ������ `/etc/stat_all/servers.conf` � 3-��������� �������� (`NAME:IP:OS`). ���������� ������� ����� ��� ���������: ��� ���������� SSH ����������� ����� SMB (445) � RDP (3389).
+  1. **���������� Windows-��������:** ��������� `Amazon_Win_67` (`[retired AWS IP]`) � `retired-AWS-node` (`[retired AWS IP]`) � ������ `/etc/stat_all/servers.conf` � 3-��������� �������� (`NAME:IP:OS`). ���������� ������� ����� ��� ���������: ��� ���������� SSH ����������� ����� SMB (445) � RDP (3389).
   2. **���������� ����������� � ������ ��������� (`[?????]`):** � PuTTY / SSH ��� UTF-8 ������ ������-��������� ��������. ������ �������������� ��������� `LC_ALL=C.UTF-8` � ������� ����� UTF-8 ������ (`\xe2\x98\x85` / `\xe2\x98\x86`).
   3. **��������� ������� �������:** �������� SSH (`ConnectTimeout`), netcat � ping ������� �� 1 ������� (`-o ConnectTimeout=1`), ��������� ���� ���� ��� �������-�������� ����� ���������� ������� �� ��������� 1.5 �������.
   4. **���������������� ����� 113 ��������:** 
@@ -813,13 +813,13 @@
 ## 2026-08-26 Ђ” µ·µЂІЅѕµ єѕїЂѕІ°Ѕµ STOLB_24 (AdGuard Home) + TATRA_9 (Uptime Kuma) Ѕ° DE_222
 - Historical infrastructure/development task recorded and archived in English.
 
-## 2026-08-26 (ћ±ЅѕІ»µЅµ їѕ»Ѕ‹… ґ°ЅЅ‹… ЃµЂІµЂѕІ ORACLE_112 AWS_67 Іѕ ІЃµ№ ґѕєѓјµЅ‚°†)
+## 2026-08-26 (ћ±ЅѕІ»µЅµ їѕ»Ѕ‹… ґ°ЅЅ‹… ЃµЂІµЂѕІ ORACLE_112 retired-AWS-node Іѕ ІЃµ№ ґѕєѓјµЅ‚°†)
 - Historical infrastructure/development task recorded and archived in English.
 
 ## 2026-08-26 (ЃїЂ°І»µЅµ ѕ€±є ЃЅ‚°єЃЃ° °»°Ѓ° st / stat_all Ѕ° DE-222)
 - Historical infrastructure/development task recorded and archived in English.
 
-## 2026-08-26 (џѕ»Ѕ°Џ Ѕ°Ѓ‚Ђѕ№є° 3X-UI, SSL їѕ IP ѕ‚єЂ‹‚µ їѕЂ‚ѕІ Ѕ° AWS-67 Oracle-112)
+## 2026-08-26 (џѕ»Ѕ°Џ Ѕ°Ѓ‚Ђѕ№є° 3X-UI, SSL їѕ IP ѕ‚єЂ‹‚µ їѕЂ‚ѕІ Ѕ° retired-AWS-node Oracle-112)
 - Historical infrastructure/development task recorded and archived in English.
 
 ## 2026-08-26 (”ѕ±°І»µЅµ »ј‚ѕІ ‚Ђ°„є° ґ»Џ ІЃµ… ЃµЂІµЂѕІ І `README.md` `servers.md`)
@@ -831,7 +831,7 @@
 ## 2026-08-26 (ЈЃїµ€Ѕѕµ їЂЏјѕµ Ђ°·ІµЂ‚‹І°Ѕµ Windows 10 IoT LTSC 2021 ARM64 Ѕ° ґЃє QCOW2)
 - Historical infrastructure/development task recorded and archived in English.
 
-## 2026-08-26 (ћ±ЅѕІ»µЅµ јѕЅ‚ѕЂ° ЃµЂІµЂѕІ `st` / `stat_all`: ґѕ±°І»µЅµ Oracle_112, ·°јµЅ° Aws_67, Ѓ‚°Ѕґ°Ђ‚·°†Џ јµЅ)
+## 2026-08-26 (ћ±ЅѕІ»µЅµ јѕЅ‚ѕЂ° ЃµЂІµЂѕІ `st` / `stat_all`: ґѕ±°І»µЅµ Oracle_112, ·°јµЅ° retired-AWS-node, Ѓ‚°Ѕґ°Ђ‚·°†Џ јµЅ)
 - Historical infrastructure/development task recorded and archived in English.
 
 ## 2026-08-26 (“»ѕ±°»ЊЅ‹№ їµЂµ…ѕґ Ѕ° єѕЂѕ‚є№ °»°Ѓ `st` ґ»Џ јѕЅ‚ѕЂЅі° є»°Ѓ‚µЂ°)
@@ -846,7 +846,7 @@
 ## 2026-08-26 (ћ‡Ѓ‚є° AWS EC2 ґѕ µґЅѕіѕ Free Tier ЅЃ‚°ЅЃ° їµЂµЅѕЃ Windows 10 Ѕ° Oracle Cloud)
 - Historical infrastructure/development task recorded and archived in English.
 
-## 2026-08-26 (Ѕ‚µіЂ°†Џ IONOS_38 AWS_12 І ј°Ѓ‚µЂ-ЃєЂї‚ Ђµіѓ»ЏЂЅѕіѕ ±Ќє°ї° Ѕ„Ђ°Ѓ‚Ђѓє‚ѓЂ‹)
+## 2026-08-26 (Ѕ‚µіЂ°†Џ IONOS_38 retired-AWS-node І ј°Ѓ‚µЂ-ЃєЂї‚ Ђµіѓ»ЏЂЅѕіѕ ±Ќє°ї° Ѕ„Ђ°Ѓ‚Ђѓє‚ѓЂ‹)
 - Historical infrastructure/development task recorded and archived in English.
 
 ## 2026-08-25 (Windows 10 Ѕ° AWS EC2 Ђ” ђЅ°»· їЂ‡Ѕ ѕ€±є 0xc000000e Ђµ€µЅµ)
@@ -1596,3 +1596,7 @@
 
 ### 5. Правила (`AGENTS.md`)
 - Обновлено Правило 2: 3 уровня решений переформатированы в (1) Профессиональное DevOps-решение, (2) Кросс-платформенное экосистемное решение для всех серверов/движков/плагинов, (3) Стратегический пересмотр с альтернативных ракурсов.
+
+## [2026-12-11] AWS-32 inventory
+
+- Updated the current inventory for AWS-32 (18.159.50.32, Windows 10 LTSC, RDP 3389). Removed or redacted superseded targets so older addresses are not used by current tooling.
