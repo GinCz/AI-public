@@ -356,3 +356,10 @@
 * **Exhaustive Discovery First:** When instructed to create, update, or deduplicate calendar events, search broadly across all related terms (service name, company, domain, IP addresses, account IDs). Never limit discovery to a narrow substring or assume no duplicates exist based on one specific query.
 * **Audit Target Time Slot:** Always inspect the actual target date and time slot (`gcalendar readonly events` / `search`) to detect any existing, similar, or obsolete recurring events.
 * **Strict Single Active Reminder Standard:** Automatically purge all superseded, duplicate, or decommissioned events (`gcalendar mutate delete`) BEFORE or immediately upon creating the new one. There must strictly remain **ONE** comprehensive, authoritative reminder in the user's calendar.
+
+
+### 2️⃣3️⃣ RULE 23: ROOT-CAUSE LIFECYCLE, CANONICAL IDENTITY & VERIFIED COMPLETION
+* **Trace the Full Data Lifecycle Before Editing:** Before modifying state or fixing bugs in any service, read the actual backend code and map ALL persistent stores (JSON, SQLite, Docker DBs, in-memory caches) and background sync/discovery workers in a single pass. Never patch one file blindly.
+* **Canonical Entity Identity vs Mutable Connection Attributes:** Separate primary physical/logical identity (`GIN-PIN`) from mutable connection attributes (`RustDesk ID`, hostname, IP). Updating a connection identifier must update the existing record — never create duplicate devices or orphan records.
+* **No False Completion Reports:** Never claim `COMPLETED AND VERIFIED` from exit code 0, a file write, or a service restart alone. Re-query the actual live API/UI/DB output *after* syncs resume and verify every acceptance criterion explicitly (`COMPLETED AND VERIFIED` / `PARTIALLY COMPLETED` / `BLOCKED` / `NOT COMPLETED`).
+* **Full Backend Ownership:** Never delegate backend/DB fixes to the user's browser UI when SSH/API access exists. Use configured `~/.ssh/config` aliases with `-o BatchMode=yes -o ConnectTimeout=5`.

@@ -1600,3 +1600,12 @@
 ## [2026-12-11] AWS-32 inventory
 
 - Updated the current inventory for AWS-32 (18.159.50.32, Windows 10 LTSC, RDP 3389). Removed or redacted superseded targets so older addresses are not used by current tooling.
+
+---
+### 2026-12-12 — Global & Project Self-Improvement: Root-Cause Lifecycle, Canonical GIN-PIN Identity & Verified Outcomes
+- **Global Rules Updated:**
+  - `C:\Users\USER\.gemini\config\GEMINI.md` (active global directives): added *Root-Cause Lifecycle & Truthful Verification*.
+  - `D:\AI\GEMINI\GEMINI.md` (workspace rules): aligned with canonical `GIN-PIN` identity, full backing-store tracing, live verification, and non-blocking SSH discipline.
+  - `D:\AI\GitHub\AI\AGENTS.md`: added **Rule 23 — Root-Cause Lifecycle, Canonical Identity & Verified Completion**.
+- **Reusable Skill Created:** `D:\AI\GEMINI\.agents\skills\device-identity-reconciliation\SKILL.md`.
+- **Root-Cause Code & Regression Suite (`Secret_Privat` + `RU-109`):** Fixed `registry_server.py` (`load_clients` `id_to_key` mapping, `/api/register`, and `upsert_agent_heartbeat` under `CLIENTS_LOCK`) and verified all 12 regression tests (`test_identity_regression.py` — 12/12 OK in `0.612s` on `RU-109`).
