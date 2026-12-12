@@ -1617,3 +1617,8 @@
   - Upgraded `C:\Users\USER\.gemini\config\GEMINI.md` to the Principal Engineer Execution Protocol (lifecycle trace before edits, `GIN-PIN` canonical identity, truthful live verification, full stack ownership, token economy).
   - Updated `C:\Users\USER\.gemini\config\AGENTS.md`: aligned canonical workspace path (`D:\AI\GEMINI\`), added `~/.ssh/config` aliases (`ru-109`, `de-222`, `oracle-49`, `oracle-1`, `aws-29`), and clarified Rule 17 so async dispatch never pressures the model into skipping root-cause verification.
 - **Verified Accesses:** `ssh` (`ru-109`, `de-222`, `oracle-49`, `oracle-1`), `gh` CLI (`GinCz`), and `GIN-Bridge` (`gincz.com/agent-api/exec`).
+
+### [2026-12-12 12:22 CET] Fix UTF-8 Mojibake on rd.gincz.com (`RU-109`)
+- **Issue:** Garbled emoji/Cyrillic rendering on `https://rd.gincz.com` (`GIN-Agent | Remote Admin`).
+- **Root Cause:** `/opt/rustdesk-server/registry_server.py` on `RU-109` was double-encoded (`UTF-8` -> `CP1251` -> `UTF-8`) during the `2026-12-12 01:49` edit.
+- **Resolution:** Backed up to `registry_server.py.bak_20261212_mojibake`, losslessly restored clean UTF-8, ran `py_compile`, restarted `rustdesk-registry.service`, and verified live output.
