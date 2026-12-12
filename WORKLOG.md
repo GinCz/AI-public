@@ -1609,3 +1609,11 @@
   - `D:\AI\GitHub\AI\AGENTS.md`: added **Rule 23 — Root-Cause Lifecycle, Canonical Identity & Verified Completion**.
 - **Reusable Skill Created:** `D:\AI\GEMINI\.agents\skills\device-identity-reconciliation\SKILL.md`.
 - **Root-Cause Code & Regression Suite (`Secret_Privat` + `RU-109`):** Fixed `registry_server.py` (`load_clients` `id_to_key` mapping, `/api/register`, and `upsert_agent_heartbeat` under `CLIENTS_LOCK`) and verified all 12 regression tests (`test_identity_regression.py` — 12/12 OK in `0.612s` on `RU-109`).
+
+### 2026-12-12 — Full Rule Hierarchy Audit & Zero-Truncation Optimization
+- **Root Cause Found:** `D:\AI\GEMINI\AGENTS.md` (38,992 bytes) duplicated 15 KB of `C:\Users\USER\.gemini\config\AGENTS.md` and exceeded Antigravity's ~24 KB per-file limit, silently truncating **15,070 bytes** from the bottom — hiding the `GIN-PIN` hardware standard, `GIN-Agent` single-file spec, `RU-109` rules, and Telegram alerts on every turn!
+- **Fix Applied:**
+  - Deduplicated `D:\AI\GEMINI\AGENTS.md` (38,992 ➔ ~7.8 KB, **0 bytes truncated**) and `D:\AI\GEMINI\GEMINI.md` (10,876 ➔ ~1.3 KB), keeping 100% of unique workspace/project directives intact.
+  - Upgraded `C:\Users\USER\.gemini\config\GEMINI.md` to the Principal Engineer Execution Protocol (lifecycle trace before edits, `GIN-PIN` canonical identity, truthful live verification, full stack ownership, token economy).
+  - Updated `C:\Users\USER\.gemini\config\AGENTS.md`: aligned canonical workspace path (`D:\AI\GEMINI\`), added `~/.ssh/config` aliases (`ru-109`, `de-222`, `oracle-49`, `oracle-1`, `aws-29`), and clarified Rule 17 so async dispatch never pressures the model into skipping root-cause verification.
+- **Verified Accesses:** `ssh` (`ru-109`, `de-222`, `oracle-49`, `oracle-1`), `gh` CLI (`GinCz`), and `GIN-Bridge` (`gincz.com/agent-api/exec`).
