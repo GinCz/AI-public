@@ -1622,3 +1622,7 @@
 - **Issue:** Garbled emoji/Cyrillic rendering on `https://rd.gincz.com` (`GIN-Agent | Remote Admin`).
 - **Root Cause:** `/opt/rustdesk-server/registry_server.py` on `RU-109` was double-encoded (`UTF-8` -> `CP1251` -> `UTF-8`) during the `2026-12-12 01:49` edit.
 - **Resolution:** Backed up to `registry_server.py.bak_20261212_mojibake`, losslessly restored clean UTF-8, ran `py_compile`, restarted `rustdesk-registry.service`, and verified live output.
+
+### [2026-12-15 14:57 CET] Add Short Job Intro Texts (MAX 250 Chars, CS/EN)
+- **Repository:** `GinCz/BASE` (`01_PROFILE/job_intro_250.md`, commit `1c7f4d7`).
+- **Details:** Added two short introductory texts for job applications (no contacts, **MAX 250 chars** limit): Czech (239 chars) and English (240 chars).
