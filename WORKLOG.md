@@ -1626,3 +1626,11 @@
 ### [2026-12-15 14:57 CET] Add Short Job Intro Texts (MAX 250 Chars, CS/EN)
 - **Repository:** `GinCz/BASE` (`01_PROFILE/job_intro_250.md`, commit `1c7f4d7`).
 - **Details:** Added two short introductory texts for job applications (no contacts, **MAX 250 chars** limit): Czech (239 chars) and English (240 chars).
+## 2026-12-17 — GitHub Old Binaries Cleanup & Backup Exclusions Audit (Oracle-49 / DE-222)
+- **Action:** Audited all 26 local GitHub repositories in `/root/AI/GitHub` for compiled binaries (`.exe`, `.apk`, `.msi`, `.zip`) and pruned obsolete versions to retain strictly the 2 latest versions per project.
+- **Repositories Cleaned & Pushed:**
+  - `Secret_Privat` (commit `b8d1c22a`): removed 77 old files (~44.76 MB) across `GIN-Agent`, `GIN-Family-Guard` (Child/Parent), `GIN-Cinema/Backend_deploy`, `GIN-Tube`, `Work_Time_Stat`, `GIN-Installer`, `GIN-Voice`.
+  - `Windows_scripts` / `Windows_Public` (commit `f9348a83`): removed `GIN-Desktop_v071_Setup.exe`, `GIN-Voice_Setup_v051.exe`, and untracked `GIN-Desktop_v068..v071_Setup.exe`.
+- **Backup & Sync Enhancements:**
+  - Cloned `AI-public`, `AI-rules-public`, `WordPress-public` onto DE-222 (`/AI/GitHub`, 23 active repos).
+  - Added `-xr!build_output -xr!releases -xr!*.aab` to `vpn_infrastructure_backup.sh` and `backup_github_sources_encrypted.sh` on both Oracle-49 and DE-222.
