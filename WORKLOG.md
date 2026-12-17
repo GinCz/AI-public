@@ -1634,3 +1634,6 @@
 - **Backup & Sync Enhancements:**
   - Cloned `AI-public`, `AI-rules-public`, `WordPress-public` onto DE-222 (`/AI/GitHub`, 23 active repos).
   - Added `-xr!build_output -xr!releases -xr!*.aab` to `vpn_infrastructure_backup.sh` and `backup_github_sources_encrypted.sh` on both Oracle-49 and DE-222.
+## 2026-12-17 - Rule 10 Token & Session Footer Standardization
+- Updated audit footer format to `<Emoji> Time: HH:MM:SS - HH:MM:SS | Total: 00:00:SS | Tokens: ~XXk (in) + ~YYk (out) / Session: ~ZZk` with cumulative session token accounting across all turns.
+>>>>>>> 4a551b1 (docs(rules): standardize Rule 10 token/session footer format)
