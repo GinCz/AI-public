@@ -1637,3 +1637,8 @@
 ## 2026-12-17 - Rule 10 Token & Session Footer Standardization
 - Updated audit footer format to `<Emoji> Time: HH:MM:SS - HH:MM:SS | Total: 00:00:SS | Tokens: ~XXk (in) + ~YYk (out) / Session: ~ZZk` with cumulative session token accounting across all turns.
 >>>>>>> 4a551b1 (docs(rules): standardize Rule 10 token/session footer format)
+## 2026-12-21 - OpenCode Browse Installed & Paired with Chrome (Cent Browser)
+- Installed `browse` 0.5.1 via `irm https://opencode.ai/browse/install.ps1 | iex` into `C:\Users\USER\.local\bin\browse.exe`; archive verified by SHA-256 against the stable release manifest (`anoma.ly/release/browse/cli/stable.json`).
+- Registered browse MCP entry in OpenCode config (`~/.config/opencode/opencode.json`); MCP tools appear in OpenCode after MCP server reload/restart.
+- Relay active at `http://127.0.0.1:19988`; Chrome extension (already present in Cent Browser) paired manually via a one-time `browse pair` code (`browse pair --list` -> `chrome-this-computer`).
+- Verified live: `browse status` -> Extension: connected, Browser: Chrome on this computer; `browse tabs` returned `{"tabs":[]}`.
