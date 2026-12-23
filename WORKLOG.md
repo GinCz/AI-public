@@ -1646,3 +1646,15 @@
 ### [2026-12-23] Rule 14 — Mandatory RAW Text Block for Any Chat / Messenger / Social Draft
 - **Repositories & Configs:** `GinCz/AI` (`BASE_RULES.md`, `AGENTS.md`, `WORKLOG.md`), `GinCz/RULES` (`RULES.md`), `C:\Users\USER\.gemini\config\{AGENTS.md,RULES.md,GEMINI.md}`, `D:\AI\GEMINI\GEMINI.md`, `d:\AI\GEMINI\.agents\skills\facebook-management\SKILL.md`
 - **Change:** Expanded Rule 14 and `GEMINI.md` baseline so any copyable text drafted for any chat, messenger, email, or social post is ALWAYS output in a raw ````text` block with zero Markdown (`**bold**`, `*italic*`, `#`, `[links](url)`, `•`), eliminating manual cleanup and follow-up token waste.
+
+### [2026-12-23] wowflow.cz — Visual Quality Audit, Deployment & Status Fix for 11 AI-Replaced Images
+- **Host:** `DE-222` (`222-DE-NetCup`), WordPress `/var/www/wowflow/data/www/wowflow.cz`
+- **Generation Note (per Vladimir):** Batch generated via `DeepSeek` (`4.1 Flash 12.14.3 High` note requested by owner; 11 images total in batch).
+- **Root Cause of Missing Admin Filter (`filter=replaced_ai`):** All 11 images had just finished generating into `/root/wowflow_ai_stage/` (`RESULTS.json` at `18:58:08`), but the post-processing, file deployment, `_vb_mcg_status` / `vb_mcg_scan_cache` update, and Cloudflare purge had not yet been executed — all 11 attachments remained in `sent_ai` status.
+- **Visual Quality Audit:** Inspected all 11 staged images (`17978`, `18004`, `18023`, `18157`, `18628`, `18630`, `19014`, `19116`, `19144`, `19261`, `19383`). All 11 passed: crisp photorealism, natural hands/faces, clean Czech/English typography (`ZIMNÍ KYTICE`, `WORKSHOP`, `better together`, `30`), zero watermarks or artifacts.
+- **Actions Executed:**
+  1. `python3 /root/wowflow_process_images.py` — resized/converted all 11 images to exact target dimensions and formats (`JPEG`/`PNG`) in `/root/wowflow_ai_final/` (`MISSING []`).
+  2. `python3 /root/wowflow_deploy_files.py` — verified backups in `/tmp/vb_mcg_backup_20261223/wowflow.cz`, deployed to `wp-content/uploads/`, set `0644` and `wowflow:wowflow`, verified MD5 (`DEPLOY_OK`).
+  3. `wp --allow-root eval-file /root/wowflow_set_replaced.php` — updated `_vb_mcg_status` to `replaced_ai` for all 11 IDs and updated `vb_mcg_scan_cache` (`cache_items_changed: 11`, `replaced_ai` cache count: `28`, meta count: `40`).
+  4. `wp --allow-root media regenerate 17978 18004 18023 18157 18628 18630 19014 19116 19144 19261 19383 --yes` — regenerated all WordPress thumbnails (`11 of 11`).
+  5. `python3 /root/wowflow_cf_purge.py` — purged Cloudflare cache (`status: 200`, `success: true`).
