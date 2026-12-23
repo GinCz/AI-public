@@ -1663,3 +1663,18 @@
 - **Repository:** `GinCz/WordPress-public` (`WordPress-plugins/wp-media-copyright-guard/wp-media-copyright-guard.php`, `CHANGELOG.md`)
 - **Change:** Incremented version `2026-12__1.14` → `2026-12__1.15`. Added a dedicated `ID` column after `#` in the admin table (`colspan="7"` on empty rows) displaying each attachment's WordPress ID (`att_id`) as a clickable monospace link to `post.php?post=<ID>&action=edit`, enabling `Ctrl+F` search by ID across all tabs (`sent_ai`, `replaced_ai`, etc.).
 - **Verification & Rollout:** `php -l` passed with zero syntax errors; propagated to all 39 WordPress installations on `DE-222` (including `wowflow.cz`) with preserved per-site ownership (`0644`).
+
+### [2026-12-23] Ulefone Armor X8 (Android 11) — ADB Optimization, Debloat & GIN-Cinema Install
+- **Device:** `Ulefone Armor X8` (`Armor_X8_R_EEA`, serial `3093SH2010026034`, Android 11 / SDK 30, security patch `2023-10-05`) via `D:\AI\tools\platform-tools\adb.exe`.
+- **Network & UI Settings:**
+  - Enabled AdGuard Private DNS: `private_dns_mode=hostname`, `private_dns_specifier=dns.adguard-dns.com`.
+  - Disabled all UI animations: `window_animation_scale=0.0`, `transition_animation_scale=0.0`, `animator_duration_scale=0.0`.
+  - Set system update & ad-tracking flags: `auto_update=0`, `package_verifier_enable=0`, `limit_ad_tracking=1`.
+- **Disabled Telemetry, OTA & Vendor Bloat (`pm disable-user --user 0`):**
+  - Google: `com.google.mainline.telemetry`, `com.google.android.gms.location.history`, `com.google.android.feedback`, `com.google.android.apps.wellbeing`, `com.google.android.printservice.recommendation`, `com.google.android.partnersetup`, `com.google.android.safetycore`, `com.google.android.verifier`, `com.google.android.apps.restore`.
+  - Ulefone / OTA: `com.gotron.uota`, `com.debug.loggerui`, `com.dobest.securitycenter`, `com.pri.childrenspace`, `com.pri.easylauncher`, `com.pri.manual`, `com.pri.themecenter`, `com.pri.smartfloatball`.
+  - Preserved `DCIM`, `com.google.android.apps.photos` (Google Photos), and all banking/eGov apps.
+- **Uninstalled User Apps & Installed GIN-Cinema:**
+  - Uninstalled: `com.booking`, `com.facebook.orca`, `com.falcofemoralis.hdrezkaapp` (`Success`).
+  - Trimmed caches (`pm trim-caches`), freeing storage from `8.3 GB` to `10 GB` available (`82%` used of `53 GB`).
+  - Installed `D:\MEGA\WIN-FLASH\ANDROID\GIN_APK\GIN-Cinema_v164.apk` (`cz.gin.cinema`) via `adb install -r -d` (`Success`).
