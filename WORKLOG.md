@@ -1658,3 +1658,8 @@
   3. `wp --allow-root eval-file /root/wowflow_set_replaced.php` — updated `_vb_mcg_status` to `replaced_ai` for all 11 IDs and updated `vb_mcg_scan_cache` (`cache_items_changed: 11`, `replaced_ai` cache count: `28`, meta count: `40`).
   4. `wp --allow-root media regenerate 17978 18004 18023 18157 18628 18630 19014 19116 19144 19261 19383 --yes` — regenerated all WordPress thumbnails (`11 of 11`).
   5. `python3 /root/wowflow_cf_purge.py` — purged Cloudflare cache (`status: 200`, `success: true`).
+
+### [2026-12-23] wp-media-copyright-guard v2026-12__1.15 — Visible Attachment ID Column
+- **Repository:** `GinCz/WordPress-public` (`WordPress-plugins/wp-media-copyright-guard/wp-media-copyright-guard.php`, `CHANGELOG.md`)
+- **Change:** Incremented version `2026-12__1.14` → `2026-12__1.15`. Added a dedicated `ID` column after `#` in the admin table (`colspan="7"` on empty rows) displaying each attachment's WordPress ID (`att_id`) as a clickable monospace link to `post.php?post=<ID>&action=edit`, enabling `Ctrl+F` search by ID across all tabs (`sent_ai`, `replaced_ai`, etc.).
+- **Verification & Rollout:** `php -l` passed with zero syntax errors; propagated to all 39 WordPress installations on `DE-222` (including `wowflow.cz`) with preserved per-site ownership (`0644`).
