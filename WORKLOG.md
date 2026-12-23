@@ -1642,3 +1642,7 @@
 - Registered browse MCP entry in OpenCode config (`~/.config/opencode/opencode.json`); MCP tools appear in OpenCode after MCP server reload/restart.
 - Relay active at `http://127.0.0.1:19988`; Chrome extension (already present in Cent Browser) paired manually via a one-time `browse pair` code (`browse pair --list` -> `chrome-this-computer`).
 - Verified live: `browse status` -> Extension: connected, Browser: Chrome on this computer; `browse tabs` returned `{"tabs":[]}`.
+
+### [2026-12-23] Rule 14 — Mandatory RAW Text Block for Any Chat / Messenger / Social Draft
+- **Repositories & Configs:** `GinCz/AI` (`BASE_RULES.md`, `AGENTS.md`, `WORKLOG.md`), `GinCz/RULES` (`RULES.md`), `C:\Users\USER\.gemini\config\{AGENTS.md,RULES.md,GEMINI.md}`, `D:\AI\GEMINI\GEMINI.md`, `d:\AI\GEMINI\.agents\skills\facebook-management\SKILL.md`
+- **Change:** Expanded Rule 14 and `GEMINI.md` baseline so any copyable text drafted for any chat, messenger, email, or social post is ALWAYS output in a raw ````text` block with zero Markdown (`**bold**`, `*italic*`, `#`, `[links](url)`, `•`), eliminating manual cleanup and follow-up token waste.
