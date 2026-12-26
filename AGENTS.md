@@ -139,6 +139,7 @@
 
 ### 1️⃣8️⃣ RULE 18: MANDATORY ROLLBACK PLAN & PRE-CHANGE BACKUP
 * Before modifying production configurations, services, or databases, verify or create a fresh backup (`.bak`, timestamped snapshot, or git commit). Always have a deterministic instant rollback plan.
+* **Mandatory UTF-8 / `utf8mb4` Database Backup & Restore Standard:** All MySQL/MariaDB database dumps and restores MUST explicitly enforce `--default-character-set=utf8mb4` (and `DB_CHARSET = 'utf8mb4'` in WordPress `wp-config.php`). Dumping or restoring with `utf8` (`utf8mb3`) or `latin1` is strictly prohibited, as it silently corrupts 4-byte UTF-8 emojis and special characters into `?`.
 
 ### 1️⃣9️⃣ RULE 19: TARGETED MULTI-NODE SOLUTION PROPAGATION
 * When implementing a fix, upgrade, or system configuration on one server, propagate the change **to all other servers where that exact same system, service, or component is installed and active** (do not apply blindly to unrelated nodes).
